@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carte de Prix</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        background: #f0f2f5;
+        padding: 40px 20px;
+      }
+
+      #container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .pricing {
+        width: 300px;
+        background-color: #fff;
+        box-shadow: 0 0 10px #ccc;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .pricing:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .price {
+        font-size: 18px;
+        color: green;
+        margin-bottom: 15px;
+      }
+
+      .features {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 15px;
+      }
+
+      .features li {
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .btn {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Nos Plans</h1>
+    <div id="container"></div>
+
+    <script>
+      function Card(title, price, features) {
+        const card = document.createElement("div");
+        card.className = "pricing";
+
+        const h2 = document.createElement("h2");
+        h2.className = "title";
+        h2.textContent = title;
+        card.appendChild(h2);
+
+        const p = document.createElement("p");
+        p.className = "price";
+        p.textContent = price;
+        card.appendChild(p);
+
+        const ul = document.createElement("ul");
+        ul.className = "features";
+        features.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Start Trial";
+        btn.onclick = () => alert(`Vous avez choisi le plan ${title}`);
+        card.appendChild(btn);
+
+        return card;
+      }
+
+      // Génération dynamique des cartes
+      const container = document.getElementById("container");
+
+      container.appendChild(
+        Card("Basic Plan", "$9.99 /month", [
+          "1 GB Storage",
+          "Basic Support",
+          "All Core Features",
+        ])
+      );
+      container.appendChild(
+        Card("Pro Plan", "$19.99 /month", [
+          "10 GB Storage",
+          "Priority Support",
+          "Advanced Features",
+        ])
+      );
+      container.appendChild(
+        Card("Premium Plan", "$29.99 /month", [
+          "50 GB Storage",
+          "24/7 Support",
+          "All Features Included",
+        ])
+      );
+    </script>
+  </body>
+</html>

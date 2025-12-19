@@ -1,0 +1,1 @@
+Corrige tous les bugs de ce composant pricing card, améliore la mise en page pour qu’elle soit centrée et responsive, corrige les erreurs CSS et HTML, et transforme-le en un composant JavaScript réutilisable nommé Card(title, price, features) qui génère dynamiquement la carte. Garde les styles modernes et le bouton interactif
